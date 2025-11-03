@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {font-family: Arial, sans-serif; background:#f4f4f4; margin:40px;}
+        .container {max-width:360px; margin:auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,.1);}
+        input {width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:4px;}
+        button {width:100%; padding:10px; background:#007bff; color:#fff; border:none; border-radius:4px; cursor:pointer;}
+        .error {color:red; font-size:0.9em;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Login</h2>
+
+    <!-- Spring Security error message -->
+    <div th:if="${param.error}" class="error">
+        Invalid username or password.
+    </div>
+    <div th:if="${param.logout}" style="color:green;">
+        You have been logged out.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div>
+            <label>Username</label>
+            <input type="text" name="username" required/>
+        </div>
+        <div>
+            <label>Password</label>
+            <input type="password" name="password" required/>
+        </div>
+        <div>
+            <button type="submit">Log In</button>
+        </div>
+        <div th:if="${param.registered}" style="color:green; text-align:center;">
+            Registration successful! Please log in.
+        </div>
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        <a th:href="@{/register}">Create an account</a>
+    </p>
+</div>
+</body>
+</html>
